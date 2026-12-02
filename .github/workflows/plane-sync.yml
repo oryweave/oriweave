@@ -1,5 +1,9 @@
 name: Plane sync
 
+# Plane is behind Cloudflare Access, so the action needs the Access inputs.
+# No release of plane-transition has these inputs yet. The pin is a commit of
+# the branch feat/cloudflare-access-headers. Change it to a release when one has them.
+
 on:
   pull_request:
     types: [opened, reopened, closed]
@@ -9,12 +13,14 @@ jobs:
     if: github.event.action == 'opened' || github.event.action == 'reopened'
     runs-on: ubuntu-latest
     steps:
-      - uses: thatkazuk1/plane-transition@v1
+      - uses: thatkazuk1/plane-transition@3d5497953b6bca20b698d4b969310d61d4acd3c2
         with:
           plane-base-url: https://plane.kazuki.uk
-          plane-workspace-slug: shokunbi
+          plane-workspace-slug: oryweave
           plane-api-token: ${{ secrets.PLANE_API_TOKEN }}
-          identifier-prefixes: HOMELABSTA
+          cf-access-client-id: ${{ secrets.CF_ACCESS_CLIENT_ID }}
+          cf-access-client-secret: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
+          identifier-prefixes: ORIWE
           target-state: started
           keywords: start,starts,started
           pr-url: ${{ github.event.pull_request.html_url }}
@@ -27,12 +33,14 @@ jobs:
     if: github.event.action == 'closed' && github.event.pull_request.merged == true
     runs-on: ubuntu-latest
     steps:
-      - uses: thatkazuk1/plane-transition@v1
+      - uses: thatkazuk1/plane-transition@3d5497953b6bca20b698d4b969310d61d4acd3c2
         with:
           plane-base-url: https://plane.kazuki.uk
-          plane-workspace-slug: shokunbi
+          plane-workspace-slug: oryweave
           plane-api-token: ${{ secrets.PLANE_API_TOKEN }}
-          identifier-prefixes: HOMELABSTA
+          cf-access-client-id: ${{ secrets.CF_ACCESS_CLIENT_ID }}
+          cf-access-client-secret: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
+          identifier-prefixes: ORIWE
           target-state: Done
           pr-url: ${{ github.event.pull_request.html_url }}
           text: |
